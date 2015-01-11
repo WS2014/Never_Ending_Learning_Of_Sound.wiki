@@ -35,32 +35,24 @@ Now take a testing audio file and extract the MFCC coefficients using steps 3 an
 
 Step 12 : 
 In the columnwise normalized file take a 1 second segment, may be and find the histogram representation for the 1 second segment and follow step 9 and then normalise this histogram file vertically with the u[mean] and sigma[stddev] values found in step 6 for this testing file.
--------
+
 Step 13 : 
--------
 With the normalised file, find the nearest centroid location for each of the frames using the cluster_centers file generated in step 7 from the Kmeans algorithm and assign the membership value [cluster number] for the segment. 
--------
+
 Step 14 : 
--------
 Repeat the same choosing a next segment of 1 second starting from 0.5-1.5 sec until the file completes and perform steps 12 and 13 on it and find the histogram representation for each of the sliding window
--------
+
 Step 15 : 
--------
 The files generated in step 10 needs to be concatenated back into a single file and then after appending 1 for positives and 0 for the negative [wrt categories] and then convert to the file format needed for SVM training
--------
+
 Step 16 : 
--------
 Similarly for file in step 14 apply the same step 15 needed for SVM predictio n[While conversion of the file to SVM file format 1 is for positives and -1 for negatives]
--------
+
 Step 17 : 
--------
 Now generate a .model file by running the svm-train on the file generated from the step 15.
--------
+
 Step 18 : 
--------
 Using the .model file test it against the test file generated using svm-predict
--------
+
 Step 19 : 
--------
 The Predicted test file is used to draw the ROC Plots.
--------
